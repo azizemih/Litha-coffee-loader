@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo — litha-coffee-loader</title>
+<style>
+  body { font-family: Georgia, serif; background: #f7f5ef; color: #1c2a24; text-align: center; padding: 3rem 1rem; }
+  button { font: inherit; margin: .25rem; padding: .5rem 1.2rem; border-radius: 999px; border: 2px solid #0f5a3a; background: transparent; color: #0f5a3a; cursor: pointer; }
+  button:hover { background: #0f5a3a; color: #fff; }
+</style>
+</head>
+<body>
+  <h1>litha-coffee-loader</h1>
+  <p>Open this page through a local server (see below), not by double-clicking.</p>
+  <button id="auto">Automatic (5 s)</button>
+  <button id="manual">Manual progress</button>
+  <button id="custom">Custom colors</button>
+
+<script type="module">
+  import { showLithaLoader } from './src/index.js';
+
+  document.getElementById('auto').onclick = () =>
+    showLithaLoader({ duration: 5000, onDone: () => console.log('done') });
+
+  document.getElementById('manual').onclick = () => {
+    const loader = showLithaLoader({ duration: 0 });
+    let p = 0;
+    const id = setInterval(() => {
+      p += 10;
+      loader.setProgress(p);
+      if (p >= 100) clearInterval(id);
+    }, 400);
+  };
+
+  document.getElementById('custom').onclick = () =>
+    showLithaLoader({ duration: 3000, color: '#6b2d5c', coffeeColor: '#2b1408', text: 'Un instant…' });
+</script>
+</body>
+</html>

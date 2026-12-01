@@ -1,0 +1,11 @@
+{
+  "name": "litha-coffee-loader",
+  "version": "1.0.0",
+  "description": "A coffee-machine loading modal: the glass fills while your app loads.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "files": ["src", "README.md"],
+  "keywords": ["loader", "loading", "modal", "coffee", "animation", "css"],
+  "license": "MIT"
+}
